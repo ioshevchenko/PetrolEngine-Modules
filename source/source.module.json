@@ -1,0 +1,10 @@
+{
+  "manifestVersion": 1,
+  "id": "source",
+  "name": "Source Engine Content and Viewer",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "optionalDepends": [
+    {"id": "steam"}
+  ]
+}

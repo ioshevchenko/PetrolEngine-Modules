@@ -1,0 +1,124 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/presets/${presetName}",
+      "cacheVariables": {
+        "CMAKE_DISABLE_PRECOMPILE_HEADERS": "ON"
+      }
+    },
+    {
+      "name": "release",
+      "displayName": "Release",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PetrolEngine_DIR": "${sourceDir}/../petrolengine-public/build/install/release/lib/cmake/PetrolEngine",
+        "CMAKE_RUNTIME_OUTPUT_DIRECTORY": "${sourceDir}/build/out/release/bin",
+        "CMAKE_LIBRARY_OUTPUT_DIRECTORY": "${sourceDir}/build/out/release/bin",
+        "CMAKE_ARCHIVE_OUTPUT_DIRECTORY": "${sourceDir}/build/out/release/lib",
+        "PETROL_MODULES_OUTPUT_DIR": "${sourceDir}/build/out/release"
+      }
+    },
+    {
+      "name": "debug",
+      "displayName": "Debug",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PetrolEngine_DIR": "${sourceDir}/../petrolengine-public/build/install/debug/lib/cmake/PetrolEngine",
+        "CMAKE_RUNTIME_OUTPUT_DIRECTORY": "${sourceDir}/build/out/debug/bin",
+        "CMAKE_LIBRARY_OUTPUT_DIRECTORY": "${sourceDir}/build/out/debug/bin",
+        "CMAKE_ARCHIVE_OUTPUT_DIRECTORY": "${sourceDir}/build/out/debug/lib",
+        "PETROL_MODULES_OUTPUT_DIR": "${sourceDir}/build/out/debug"
+      }
+    },
+    {
+      "name": "relwithdebinfo",
+      "displayName": "RelWithDebInfo",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "PetrolEngine_DIR": "${sourceDir}/../petrolengine-public/build/install/relwithdebinfo/lib/cmake/PetrolEngine",
+        "CMAKE_RUNTIME_OUTPUT_DIRECTORY": "${sourceDir}/build/out/relwithdebinfo/bin",
+        "CMAKE_LIBRARY_OUTPUT_DIRECTORY": "${sourceDir}/build/out/relwithdebinfo/bin",
+        "CMAKE_ARCHIVE_OUTPUT_DIRECTORY": "${sourceDir}/build/out/relwithdebinfo/lib",
+        "PETROL_MODULES_OUTPUT_DIR": "${sourceDir}/build/out/relwithdebinfo"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "release",
+      "configurePreset": "release"
+    },
+    {
+      "name": "debug",
+      "configurePreset": "debug"
+    },
+    {
+      "name": "relwithdebinfo",
+      "configurePreset": "relwithdebinfo"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "release",
+      "configurePreset": "release",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "debug",
+      "configurePreset": "debug",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "relwithdebinfo",
+      "configurePreset": "relwithdebinfo",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ],
+  "workflowPresets": [
+    {
+      "name": "release",
+      "displayName": "Release (configure + build + test)",
+      "steps": [
+        { "type": "configure", "name": "release" },
+        { "type": "build", "name": "release" },
+        { "type": "test", "name": "release" }
+      ]
+    },
+    {
+      "name": "debug",
+      "displayName": "Debug (configure + build + test)",
+      "steps": [
+        { "type": "configure", "name": "debug" },
+        { "type": "build", "name": "debug" },
+        { "type": "test", "name": "debug" }
+      ]
+    },
+    {
+      "name": "relwithdebinfo",
+      "displayName": "RelWithDebInfo (configure + build + test)",
+      "steps": [
+        { "type": "configure", "name": "relwithdebinfo" },
+        { "type": "build", "name": "relwithdebinfo" },
+        { "type": "test", "name": "relwithdebinfo" }
+      ]
+    }
+  ]
+}

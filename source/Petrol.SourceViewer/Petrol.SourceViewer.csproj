@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PetrolTargetFramework Condition="'$(PetrolTargetFramework)' == ''">net10.0</PetrolTargetFramework>
+    <TargetFramework>$(PetrolTargetFramework)</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PetrolApiPath Condition="'$(PetrolApiPath)' == ''">$(MSBuildThisFileDirectory)..\..\..\petrolengine-public\build\out\release\Petrol.Api.dll</PetrolApiPath>
+    <SourceModuleStageDir Condition="'$(SourceModuleStageDir)' == ''">$(MSBuildThisFileDirectory)..\modules\source</SourceModuleStageDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Petrol.Api" HintPath="$(PetrolApiPath)" Private="false" />
+    <!-- Shared managed dependency ships once in the package's mounts/ directory; the
+         mode loader resolves it from ../mounts at runtime. -->
+    <ProjectReference Include="..\Petrol.SourceMount\Petrol.SourceMount.csproj" Private="false" />
+    <SourceModuleShaderFiles Include="$(MSBuildThisFileDirectory)..\shaders\**\*" />
+  </ItemGroup>
+  <Target Name="StageSourceModulePackage" AfterTargets="Build" DependsOnTargets="Build">
+    <PropertyGroup>
+      <_SourceModuleStageFull>$([System.IO.Path]::GetFullPath('$(SourceModuleStageDir)'))</_SourceModuleStageFull>
+      <_SourceMountDll Condition="'$(Platform)' == 'AnyCPU'">$(MSBuildThisFileDirectory)..\Petrol.SourceMount\bin\$(Configuration)\$(TargetFramework)\Petrol.SourceMount.dll</_SourceMountDll>
+      <_SourceMountDll Condition="'$(Platform)' != 'AnyCPU'">$(MSBuildThisFileDirectory)..\Petrol.SourceMount\bin\$(Platform)\$(Configuration)\$(TargetFramework)\Petrol.SourceMount.dll</_SourceMountDll>
+    </PropertyGroup>
+    <MakeDir Directories="$(_SourceModuleStageFull)\mounts;$(_SourceModuleStageFull)\modes;$(_SourceModuleStageFull)\shaders" />
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)..\source.module.json"
+          DestinationFolder="$(_SourceModuleStageFull)" />
+    <Copy SourceFiles="$(_SourceMountDll)"
+          DestinationFolder="$(_SourceModuleStageFull)\mounts" />
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)..\modes\source_viewer.json"
+          DestinationFolder="$(_SourceModuleStageFull)\modes" />
+    <Copy SourceFiles="$(TargetPath)"
+          DestinationFolder="$(_SourceModuleStageFull)\modes" />
+    <Copy SourceFiles="@(SourceModuleShaderFiles)"
+          DestinationFiles="@(SourceModuleShaderFiles->'$(_SourceModuleStageFull)\shaders\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+  </Target>
+</Project>

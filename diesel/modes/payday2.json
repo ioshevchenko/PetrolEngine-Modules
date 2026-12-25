@@ -1,0 +1,12 @@
+{
+  "id": "payday2",
+  "runtime": "diesel",
+  "profile": "pd2",
+  "mounts": ["pd2"],
+  "optional_mounts": ["pdth", "raid"],
+  "extensions": {
+    "steam": {
+      "app_id": 218620
+    }
+  }
+}

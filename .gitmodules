@@ -1,0 +1,6 @@
+[submodule "lua/third_party/LuaJIT"]
+	path = lua/third_party/LuaJIT
+	url = https://github.com/OpenXRay/LuaJIT.git
+[submodule "lua/third_party/sol2"]
+	path = lua/third_party/sol2
+	url = https://github.com/ThePhD/sol2.git

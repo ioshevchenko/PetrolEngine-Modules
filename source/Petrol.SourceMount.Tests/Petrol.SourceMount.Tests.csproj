@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PetrolTargetFramework Condition="'$(PetrolTargetFramework)' == ''">net10.0</PetrolTargetFramework>
+    <TargetFramework>$(PetrolTargetFramework)</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <PetrolApiPath Condition="'$(PetrolApiPath)' == ''">$(MSBuildThisFileDirectory)..\..\..\petrolengine-public\build\out\release\Petrol.Api.dll</PetrolApiPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.10.0-preview-24080-01" />
+    <PackageReference Include="MSTest.TestAdapter" Version="3.1.1" />
+    <PackageReference Include="MSTest.TestFramework" Version="3.1.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Petrol.Api" HintPath="$(PetrolApiPath)" Private="true" />
+    <ProjectReference Include="..\Petrol.SourceMount\Petrol.SourceMount.csproj" />
+  </ItemGroup>
+</Project>

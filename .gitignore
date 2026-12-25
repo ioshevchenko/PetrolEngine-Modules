@@ -1,0 +1,10 @@
+build*/
+cmake-build-*/
+.idea/
+steam/third_party/steamworks/
+source/**/bin/
+source/**/obj/
+source/modules/
+source/.vs/
+
+

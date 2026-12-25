@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PetrolTargetFramework Condition="'$(PetrolTargetFramework)' == ''">net10.0</PetrolTargetFramework>
+    <TargetFramework>$(PetrolTargetFramework)</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Petrol.SourceMount</AssemblyName>
+    <RootNamespace>Petrol.SourceMount</RootNamespace>
+    <PetrolApiPath Condition="'$(PetrolApiPath)' == ''">$(MSBuildThisFileDirectory)..\..\..\petrolengine-public\build\out\release\Petrol.Api.dll</PetrolApiPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Petrol.Api" HintPath="$(PetrolApiPath)" Private="false" />
+  </ItemGroup>
+</Project>

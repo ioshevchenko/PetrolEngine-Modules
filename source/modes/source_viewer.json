@@ -1,0 +1,10 @@
+{
+  "id": "source_viewer",
+  "runtime": "csharp",
+  "profile": "source",
+  "steam_app_id": 0,
+  "mounts": [],
+  "optional_mounts": ["hl2", "cstrike", "portal", "tf2"],
+  "assembly": "Petrol.SourceViewer.dll",
+  "assets": "."
+}
